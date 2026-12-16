@@ -1,0 +1,40 @@
+package main;
+
+// import java.util.ArrayList;
+// import java.util.Scanner;
+// import java.util.LinkedList;
+
+public class Main {
+    
+    public static void main(String[] args) {
+        // Scanner scan = new Scanner(System.in);
+        // // String text = scan.nextLine();
+        // // System.out.println(text);
+        // int num = scan.nextInt();
+        // System.out.println(num);
+
+        // Collections
+
+        // ArrayList<Short> nums = new ArrayList<>();
+        // nums.add((short)56);
+        // short num = 45;
+        // nums.add(num);
+
+        // // for(int i = 0; i < nums.size(); i++)
+        // //     System.out.println(nums.get(i));
+        // for(short item : nums)
+        //     System.out.println(item);
+
+        // LinkedList
+        // LinkedList<Float> numbers = new LinkedList<>();
+        // numbers.add(5.05f);
+        // numbers.add(2.05f);
+        // numbers.add(3.15f);
+        // numbers.addFirst(1.2f);
+        // for (Float num : numbers)
+        //     System.out.println(num);
+
+        Transport car = new Transport(300.5f, "black", 2000, new byte[] {0, 0, 0});
+        Transport track = new Transport(100.5f, "white", 5000, new byte[] {0, 0, 0});
+    }
+}
