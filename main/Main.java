@@ -36,8 +36,29 @@ public class Main {
 
         Car car = new Car(300.5f, "black", 2000, new byte[] {1, 0, 0});
         Track track = new Track(100.5f, "white", 5000, new byte[] {0, 1, 0}, true);
-        System.out.println(car.getValues());
-        System.out.println(track.getValues());
-        track.moveObject();
+        
+        car.engine.setValues(false, 1000);
+        track.engine.setValues(true, 1);
+        car.engine.info();
+        track.engine.info();
+
+        Car flyCar = new Car(300.5f, "white", 2000, new byte[] {1, 0, 10}) {
+            @Override
+            public String getValues() {
+                return "Fly car";
+            };
+
+            @Override
+            public void moveObject() {
+                System.out.println("Object is flying");
+            }
+        };
+
+        System.out.println(flyCar.getValues());
+        flyCar.moveObject();
+        
+        // System.out.println(car.getValues());
+        // System.out.println(track.getValues());
+        // track.moveObject();
     }
 }
