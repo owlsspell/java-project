@@ -34,9 +34,9 @@ public class Main {
         // for (Float num : numbers)
         //     System.out.println(num);
 
-        Car car = new Car(300.5f, "black", 2000, new byte[] {0, 0, 0});
-        Track track = new Track(100.5f, "white", 5000, new byte[] {0, 0, 0}, true);
-    
-        System.out.println("Track is loaded: " + track.getLoaded());
+        Car car = new Car(300.5f, "black", 2000, new byte[] {1, 0, 0});
+        Track track = new Track(100.5f, "white", 5000, new byte[] {0, 1, 0}, true);
+        System.out.println(car.getValues());
+        System.out.println(track.getValues());
     }
 }

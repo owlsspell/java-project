@@ -14,13 +14,13 @@ public class Transport {
         this.getValues();
     }
 
-    public void getValues(){
-        System.out.print("Speed: " + this.speed + ". Color: " + this.color + ". Weight: "+ weight + ". Coordinates: ");
+    public String getValues(){
+        String info = "Speed: " + this.speed + ". Color: " + this.color + ". Weight: "+ weight + ". Coordinates: ";
         if(this.coordinates.length > 0) {
             for(byte coord : coordinates) {
-                System.out.print(coord + ", ");
+                info += coord + ", ";
             }
         }
-        System.out.print("\n");
+        return info;
     }
 }

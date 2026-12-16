@@ -9,6 +9,12 @@ public class Track extends Transport{
         this.isLoaded = isLoaded;
     }
 
+    @Override
+     public String getValues(){
+        String info = super.getValues();
+        return info + "Track is loaded: " + this.getLoaded();
+    }
+
     public boolean getLoaded() {
         return this.isLoaded;
     }
