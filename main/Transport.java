@@ -21,5 +21,6 @@ public class Transport {
                 System.out.print(coord + ", ");
             }
         }
+        System.out.print("\n");
     }
 }
