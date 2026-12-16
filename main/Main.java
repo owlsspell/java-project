@@ -38,5 +38,6 @@ public class Main {
         Track track = new Track(100.5f, "white", 5000, new byte[] {0, 1, 0}, true);
         System.out.println(car.getValues());
         System.out.println(track.getValues());
+        track.moveObject();
     }
 }

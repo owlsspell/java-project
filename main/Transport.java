@@ -1,6 +1,6 @@
 package main;
 
-public class Transport {
+public abstract class Transport {
     private float speed;
     private String color;
     private int weight;
@@ -23,4 +23,7 @@ public class Transport {
         }
         return info;
     }
+
+    public abstract void moveObject();
+    public abstract void stopObject();
 }

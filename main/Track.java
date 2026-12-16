@@ -18,4 +18,14 @@ public class Track extends Transport{
     public boolean getLoaded() {
         return this.isLoaded;
     }
+
+    @Override
+    public void moveObject() {
+        System.out.println("Track is moving");
+    }
+
+    @Override
+    public void stopObject() {
+       System.out.println("Track stopped");
+    }
 }
