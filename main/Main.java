@@ -1,5 +1,7 @@
 package main;
 
+import java.util.ArrayList;
+import java.util.Collections;
 // import java.util.ArrayList;
 // import java.util.Scanner;
 import java.util.LinkedList;
@@ -25,20 +27,32 @@ public class Main {
         // for(short item : nums)
         //     System.out.println(item);
 
-        // LinkedList
-        LinkedList<Float> numbers = new LinkedList<>();
-        numbers.add(5.05f);
-        numbers.add(2.05f);
-        numbers.add(3.15f);
-        numbers.addFirst(1.2f);
-        // for (Float num : numbers)
-        //     System.out.println(num);
-        numbers.stream().map(x -> x + 1).filter(x -> x > 3).forEach(System.out::println);
+        // // LinkedList
+        // LinkedList<Float> numbers = new LinkedList<>();
+        // numbers.add(5.05f);
+        // numbers.add(2.05f);
+        // numbers.add(3.15f);
+        // numbers.addFirst(1.2f);
+        // // for (Float num : numbers)
+        // //     System.out.println(num);
+        // numbers.stream().map(x -> x + 1).filter(x -> x > 3).forEach(System.out::println);
 
         // Car and Track
-        // Car car = new Car(300.5f, "black", 2000, new byte[] {1, 0, 0});
+        Car car = new Car(300.5f, "black", 2000, new byte[] {1, 0, 0});
         // Track track = new Track(100.5f, "white", 5000, new byte[] {0, 1, 0}, true);
         
+        ArrayList<Car> cars = new ArrayList<>();
+        cars.add(car);
+        cars.add(new Car(420.8f, "black", 2100, new byte[] {1, 0, 0}));
+        cars.add(new Car(270.5f, "black", 1600, new byte[] {1, 0, 0}));
+
+        // Collections.sort(cars);
+        
+        MaxWeightCarComparator weightCarComparator = new MaxWeightCarComparator();
+        Collections.sort(cars, weightCarComparator);
+        
+        cars.stream().forEach(x -> System.out.println(x.getValues()));
+
         // car.engine.setValues(false, 1000);
         // track.engine.setValues(true, 1);
         // car.engine.info();

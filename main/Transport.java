@@ -44,6 +44,14 @@ public abstract class Transport implements ILights{
         return info;
     }
 
+    public float getSpeed(){
+        return this.speed;
+    }
+    
+    public float getWeight(){
+        return this.weight;
+    }
+
     public abstract void moveObject();
     public abstract void stopObject();
 
