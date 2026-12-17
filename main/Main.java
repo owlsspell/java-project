@@ -2,7 +2,7 @@ package main;
 
 // import java.util.ArrayList;
 // import java.util.Scanner;
-// import java.util.LinkedList;
+import java.util.LinkedList;
 
 public class Main {
     
@@ -26,13 +26,14 @@ public class Main {
         //     System.out.println(item);
 
         // LinkedList
-        // LinkedList<Float> numbers = new LinkedList<>();
-        // numbers.add(5.05f);
-        // numbers.add(2.05f);
-        // numbers.add(3.15f);
-        // numbers.addFirst(1.2f);
+        LinkedList<Float> numbers = new LinkedList<>();
+        numbers.add(5.05f);
+        numbers.add(2.05f);
+        numbers.add(3.15f);
+        numbers.addFirst(1.2f);
         // for (Float num : numbers)
         //     System.out.println(num);
+        numbers.stream().map(x -> x + 1).filter(x -> x > 3).forEach(System.out::println);
 
         // Car and Track
         // Car car = new Car(300.5f, "black", 2000, new byte[] {1, 0, 0});
@@ -66,12 +67,12 @@ public class Main {
         // // System.out.println(track.getValues());
         // // track.moveObject();
 
-        GenericClass <String> stringBox = new GenericClass<>();
-        stringBox.setValue("Hello");
+        // GenericClass <String> stringBox = new GenericClass<>();
+        // stringBox.setValue("Hello");
 
-        GenericClass <Integer> intBox = new GenericClass<>();
-        intBox.setValue(5);
+        // GenericClass <Integer> intBox = new GenericClass<>();
+        // intBox.setValue(5);
 
-        System.out.println(stringBox.getValue() + ", " + intBox.getValue());
+        // System.out.println(stringBox.getValue() + ", " + intBox.getValue());
     }
 }
