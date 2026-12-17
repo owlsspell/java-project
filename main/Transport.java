@@ -1,11 +1,13 @@
 package main;
 
-public abstract class Transport {
+public abstract class Transport implements ILights{
     private float speed;
     private String color;
     private int weight;
     private byte[] coordinates;
     public Engine engine = new Engine();
+
+    private boolean lights = false;
 
     public class Engine {
         private boolean isReady;
@@ -44,4 +46,17 @@ public abstract class Transport {
 
     public abstract void moveObject();
     public abstract void stopObject();
+
+    @Override
+    public void setLight(boolean data) {
+        this.lights = data;
+    }
+
+    @Override
+    public void lightInfo() {
+        if (lights)
+            System.out.println("Lights is on");
+        else 
+            System.out.println("Light is off");
+    }
 }

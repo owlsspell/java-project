@@ -56,6 +56,10 @@ public class Main {
 
         System.out.println(flyCar.getValues());
         flyCar.moveObject();
+
+        car.lightInfo();
+        car.setLight(true);
+        car.lightInfo();
         
         // System.out.println(car.getValues());
         // System.out.println(track.getValues());
