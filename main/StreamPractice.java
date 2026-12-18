@@ -2,6 +2,8 @@ package main;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class StreamPractice {
@@ -80,5 +82,47 @@ public class StreamPractice {
         // System.out.println("Education: " + products.stream().filter(p -> "Education".equals(p.getCategory())).sorted(Comparator.comparing(Product::getName)).map(Product::getName).toList());
         // System.out.println("Max price: " + products.stream().max(Comparator.comparing(Product::getPrice)).map(p -> p.getName() + " " + p.getPrice())); 
         // System.out.println(products.stream().sorted(Comparator.comparing(Product::getPrice)).limit(3).map(Product::getName).toList());
+    
+        //Employees
+        List<Employee> employees = List.of(
+            new Employee("Anna", "IT", 25, 3000),
+            new Employee("John", "HR", 32, 2000),
+            new Employee("Mike", "IT", 28, 4000),
+            new Employee("Kate", "IT", 35, 3500),
+            new Employee("Bob", "HR", 24, 1800),
+            new Employee("Alex", "Finance", 40, 5000),
+            new Employee("Tom", "IT", 22, 2500)
+        );
+    
+        // System.out.println(employees.stream()
+        // .filter(e -> (("IT").equals(e.getDepartment()) && e.getSalary() > 2500))
+        // .sorted(Comparator.comparing(Employee::getSalary)).map(Employee::getName).toList());
+
+        // System.out.println(employees.stream()
+        //     .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.mapping(Employee::getName, Collectors.toList())))
+        // );
+
+        // System.out.println(employees.stream()
+        //     .collect(Collectors.groupingBy(
+        //         Employee::getDepartment, 
+        //         Collectors.averagingDouble(Employee::getSalary)
+        //     ))
+        // );
+
+        // System.out.println(employees.stream().collect(Collectors.groupingBy(
+        //     Employee::getDepartment,
+        //     Collectors.filtering(p -> p.getAge() > 25, Collectors.counting())
+        // )));
+
+        // System.out.println(employees.stream().collect(Collectors.groupingBy(
+        //     Employee::getDepartment,
+        //     Collectors.collectingAndThen(
+        //         Collectors.maxBy(Comparator.comparingDouble(Employee::getSalary)),
+        //         p -> p.map(Employee::getName)
+        //     )
+        // )));
+
+        System.out.println(employees.stream().sorted(Comparator.comparing(Employee::getSalary).reversed()).skip(1).findFirst().map(p-> p.getName()));
+
     }
 }
