@@ -60,5 +60,25 @@ public class StreamPractice {
         // System.out.println(prices.stream().reduce((i, acc) -> i+acc));
 
         // System.out.println(prices.stream().filter(i -> i > 100).reduce((x,y) -> x + y));
+
+
+        // Products
+        List<Product> products = List.of(
+            new Product("Laptop", "Electronics", 1200),
+            new Product("Mouse", "Electronics", 25),
+            new Product("Keyboard", "Electronics", 75),
+            new Product("Book", "Education", 30),
+            new Product("Java Course", "Education", 150),
+            new Product("Phone", "Electronics", 800),
+            new Product("Notebook", "Education", 10)
+        );
+
+        // System.out.println("Electronics: " + products.stream().filter(p -> "Electronics".equals(p.getCategory())).map(Product::getName).toList());
+        // System.out.println("Names: " + products.stream().map(Product::getName).toList());
+        // System.out.println("More then 100: " + products.stream().filter(p-> p.getPrice() > 100).sorted(Comparator.comparing(Product::getPrice)).map(Product::getName).toList());
+        // System.out.println(products.stream().map(Product::getPrice).reduce(0.0, Double::sum));
+        // System.out.println("Education: " + products.stream().filter(p -> "Education".equals(p.getCategory())).sorted(Comparator.comparing(Product::getName)).map(Product::getName).toList());
+        // System.out.println("Max price: " + products.stream().max(Comparator.comparing(Product::getPrice)).map(p -> p.getName() + " " + p.getPrice())); 
+        // System.out.println(products.stream().sorted(Comparator.comparing(Product::getPrice)).limit(3).map(Product::getName).toList());
     }
 }
