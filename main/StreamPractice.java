@@ -122,7 +122,23 @@ public class StreamPractice {
         //     )
         // )));
 
-        System.out.println(employees.stream().sorted(Comparator.comparing(Employee::getSalary).reversed()).skip(1).findFirst().map(p-> p.getName()));
+        // System.out.println(employees.stream().sorted(Comparator.comparing(Employee::getSalary).reversed()).skip(1).findFirst().map(p-> p.getName()));
 
+        List<List<String>> departments = List.of(
+            List.of("Anna", "John"),
+            List.of("Mike", "Kate"),
+            List.of("Bob", "Tom")
+        );
+
+        // System.out.println(departments.stream().flatMap(d-> d.stream()).toList());
+
+        List<Integer> numbers2 = List.of(10, 20, 30, 40, 50);
+        // System.out.println(numbers2.stream().anyMatch(n -> n > 40));
+        // System.out.println(numbers2.stream().allMatch(n -> n > 5));
+        // System.out.println(numbers2.stream().noneMatch(n -> n < 0));
+
+        // System.out.println(names.stream().filter(n -> n.length() > 5).findFirst());
+        // System.out.println(names.stream().filter(n -> n.length() > 4).findAny().orElse("Not found"));
+    
     }
 }
