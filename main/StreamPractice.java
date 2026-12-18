@@ -1,5 +1,6 @@
 package main;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -13,6 +14,8 @@ public class StreamPractice {
 
         // Get only the even numbers from the list `numbers`
         List<Integer> filteredNumbers = numbers.stream().filter(x -> x % 2 == 0).toList();
+        
+        // List<Integer> filteredNumbers = numbers.stream().filter(x -> x > 5).sorted().toList();
         // System.out.println(filteredNumbers);
 
         // Create a new list where each number is multiplied by 2
@@ -27,7 +30,9 @@ public class StreamPractice {
         List<Integer> noDublicatesNumbers = numbers.stream().distinct().toList(); 
         // System.out.println(noDublicatesNumbers);
 
-        
+        // System.out.println(numbers.stream().distinct().filter(x -> x>5).map(x -> x*10).sorted(Comparator.reverseOrder()).toList());
+
+
         List<String> names = List.of(
             "Anna", "Bob", "Alexander", "John",
             "Anna", "Kate", "Michael", "Tom"
@@ -43,6 +48,9 @@ public class StreamPractice {
         // Print each name to the console, each on a new line.
         // names.forEach(name -> System.out.println(name));
 
+
+        // System.out.println(names.stream().filter(name-> name.length() > 4).map(name -> name.toUpperCase()).toList());
+        // System.out.println(names.stream().distinct().count());
         
         List<Integer> prices = List.of(
             100, 250, 50, 300, 150, 250, 75
@@ -50,5 +58,7 @@ public class StreamPractice {
         
         // Calculate the sum of all numbers in the prices list.
         // System.out.println(prices.stream().reduce((i, acc) -> i+acc));
+
+        // System.out.println(prices.stream().filter(i -> i > 100).reduce((x,y) -> x + y));
     }
 }
