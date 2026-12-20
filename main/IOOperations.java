@@ -8,7 +8,7 @@ public class IOOperations {
     public static void main(String[] args) throws Exception {
 
         FileInputStream inputStream = new FileInputStream("D:\\programming\\java_projects\\main\\data.txt");
-        FileOutputStream outputStream = new FileOutputStream("D:\\\\programming\\\\java_projects\\\\main\\\\result.txt");
+        FileOutputStream outputStream = new FileOutputStream("D:\\programming\\java_projects\\main\\result.txt", true);
 
         System.out.println(inputStream.available());
 
