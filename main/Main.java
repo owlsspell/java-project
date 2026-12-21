@@ -2,9 +2,12 @@ package main;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 // import java.util.ArrayList;
 // import java.util.Scanner;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 
 public class Main {
     
@@ -88,5 +91,57 @@ public class Main {
         // intBox.setValue(5);
 
         // System.out.println(stringBox.getValue() + ", " + intBox.getValue());
+
+         List<String> products1 = List.of(
+            "Apple", "Banana", "Apple",
+            "Orange", "Banana", "Apple",
+            "Kiwi", "Orange"
+        );
+
+        Map<String, Integer> map = new HashMap<>();
+
+        products1.forEach(item -> map.merge(item, 1, (old,n) -> old + n));
+        System.out.println(map);
+
+        List<String> students = List.of(
+            "Anna", "Bob", "Alex",
+            "Maria", "Andrew", "Max",
+            "Alice"
+        );
+        Map<Character, ArrayList<String>> resultStudents = new HashMap<>();
+
+        students.forEach(item -> 
+            resultStudents.computeIfAbsent(item.charAt(0), k -> new ArrayList<>()).add(item));
+
+        System.out.println(resultStudents);
+
+        Map<String, Integer> scores = new HashMap<>();
+
+        scores.put("Anna", 85);
+        scores.put("Bob", 70);
+        scores.put("Alex", 90);
+        scores.put("Maria", 65);
+
+        scores.computeIfPresent("Anna", (k,v) -> v + 10);
+        scores.computeIfPresent("Bob", (k,v) -> v - 5);
+        scores.computeIfPresent("Maria", (k,v) -> v * 2);
+        scores.computeIfPresent("John", (k,v) -> v + 2);
+
+        System.out.println("scores: " +scores);
+
+        List<String> sales = List.of(
+            "Laptop", "Phone", "Laptop",
+            "Tablet", "Phone", "Laptop",
+            "Phone"
+        );
+
+        Map <String, Integer> salesMap = new HashMap<>();
+        sales.forEach(item -> {
+                salesMap.computeIfAbsent(item, (k) -> 0);
+                salesMap.computeIfPresent(item, (k,v)-> v + 1);
+            }
+        );
+        salesMap.compute("Laptop", (k,v) -> v+5);
+        System.out.println("salesMap: " + salesMap);
     }
 }
